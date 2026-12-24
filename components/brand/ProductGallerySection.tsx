@@ -5,13 +5,10 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, RevealHeading, Words } from "@/components/animations/Reveal";
 import { SectionLabel } from "@/components/ui/Kernel";
+import { ProductLink } from "@/components/products/ProductLink";
 import { PRODUCTS, Product } from "@/data/products";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { STAGE_QUERY } from "@/lib/gsap";
-
-interface ProductGallerySectionProps {
-  onViewProduct: (product: Product) => void;
-}
 
 const CAMPAIGNS = [
   {
@@ -29,7 +26,7 @@ const CAMPAIGNS = [
 ];
 
 /** On large screens the page travels sideways through the gallery; elsewhere you swipe it. */
-export function ProductGallerySection({ onViewProduct }: ProductGallerySectionProps) {
+export function ProductGallerySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -125,7 +122,7 @@ export function ProductGallerySection({ onViewProduct }: ProductGallerySectionPr
   );
 
   return (
-    <section ref={sectionRef} className="aaro-paper-grain relative bg-[#FAF5E9]">
+    <section ref={sectionRef} className="aaro-paper-grain relative">
       <div className="pt-16 pb-6 sm:pt-20 sm:pb-8 lg:py-24 stage:sticky stage:top-0 stage:flex stage:h-screen stage:items-center stage:overflow-hidden stage:pt-20 stage:pb-0">
         <div className="mb-7 px-4 sm:px-6 lg:hidden">{intro}</div>
         <div
@@ -159,10 +156,9 @@ export function ProductGallerySection({ onViewProduct }: ProductGallerySectionPr
           ))}
 
           {featured.map((item) => (
-            <button
+            <ProductLink
               key={item.id}
-              type="button"
-              onClick={() => onViewProduct(item)}
+              product={item}
               style={{ backgroundColor: item.tintBg }}
               className="group relative isolate flex flex-col justify-between overflow-hidden rounded-[28px] p-5 text-left sm:p-7 max-lg:w-[68vw] max-lg:max-w-[20rem] max-lg:shrink-0 max-lg:snap-start stage:h-[min(64vh,560px)] stage:w-[25rem] stage:shrink-0"
             >
@@ -194,7 +190,7 @@ export function ProductGallerySection({ onViewProduct }: ProductGallerySectionPr
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </span>
               </span>
-            </button>
+            </ProductLink>
           ))}
         </div>
       </div>

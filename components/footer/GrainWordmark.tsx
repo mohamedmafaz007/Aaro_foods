@@ -10,6 +10,7 @@ import {
   LOGO_LAYOUT,
   LOGO_NAME_ASPECT,
   logoToGrains,
+  releaseWhenGone,
 } from "@/lib/grains";
 import { FIELD_VERTEX, WORDMARK_VERTEX } from "./wordmarkShaders";
 
@@ -224,6 +225,7 @@ export function GrainWordmark() {
         root.removeEventListener("click", onClick);
         name.dispose();
         field.dispose();
+        releaseWhenGone(gl, canvas);
       };
     };
 

@@ -6,20 +6,20 @@ import { Eye, MessageSquare } from "lucide-react";
 import { motion } from "motion/react";
 import { PouchSheen } from "@/components/ui/PouchSheen";
 import { Product } from "@/data/products";
+import { ProductLink } from "./ProductLink";
 
 interface ProductCardProps {
   product: Product;
   /** Position in the grid, used to stagger a row as it arrives. */
   index: number;
   className?: string;
-  onViewProduct: (product: Product) => void;
   onEnquireProduct: (productName: string) => void;
 }
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
-  function ProductCard({ product, index, className = "", onViewProduct, onEnquireProduct }, ref) {
+  function ProductCard({ product, index, className = "", onEnquireProduct }, ref) {
     const delay = (index % 4) * 0.07;
     return (
       <motion.div
@@ -39,10 +39,10 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
           }}
           className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-[#FFFCF4] ring-1 ring-[#123D28]/10 transition-shadow duration-500 hover:shadow-[0_26px_54px_rgba(18,61,40,0.13)] hover:ring-[#D6A342]/70 sm:rounded-[26px]"
         >
-          <button
-            type="button"
-            onClick={() => onViewProduct(product)}
-            aria-label={`Inspect ${product.name}`}
+          <ProductLink
+            product={product}
+            tabIndex={-1}
+            aria-label={`Open ${product.name}`}
             style={{ backgroundColor: product.tintBg }}
             className="relative flex w-full cursor-pointer flex-col items-center overflow-hidden px-3 pt-3 pb-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#123D28] sm:px-6 sm:pt-5 sm:pb-6"
           >
@@ -93,7 +93,7 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
                 </span>
               </motion.span>
             </span>
-          </button>
+          </ProductLink>
 
           <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-5">
             <div>
@@ -106,15 +106,14 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
             </div>
 
             <div className="mt-4 grid grid-cols-[2.75rem_1fr] gap-2 sm:mt-5 xl:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => onViewProduct(product)}
+              <ProductLink
+                product={product}
                 aria-label={`View ${product.name}`}
                 className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-[#123D28]/25 px-2 xl:min-h-10 xl:px-3 text-[13px] font-semibold whitespace-nowrap text-[#123D28] transition-colors duration-300 hover:border-[#123D28] hover:bg-[#F0E6D3]"
               >
                 <Eye className="h-4 w-4 shrink-0 xl:h-3.5 xl:w-3.5" />
                 <span className="hidden xl:inline">View</span>
-              </button>
+              </ProductLink>
               <button
                 type="button"
                 onClick={() => onEnquireProduct(product.name)}

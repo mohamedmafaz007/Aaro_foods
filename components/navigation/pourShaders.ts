@@ -120,7 +120,8 @@ void main() {
   gl_Position = vec4(pos.x / uRes.x * 2.0 - 1.0, 1.0 - pos.y / uRes.y * 2.0, 0.0, 1.0);
   float rot = aRand.y * 6.2831 + loose * 6.0 * (aRand.w - 0.5);
   vRot = vec2(cos(rot), sin(rot));
-  float shine = exp(-pow((aTarget.x - (uTime - 0.95) * 3.0 + aTarget.y * 0.4) * 8.0, 2.0));
+  // Crosses once while the letters stand, and again if the page needs longer to load.
+  float shine = exp(-pow((aTarget.x - mod(max(0.0, uTime - 0.95), 1.9) * 3.0 + aTarget.y * 0.4) * 8.0, 2.0));
   vColor = vec4(aColor * (0.86 + 0.2 * aRand.x) + shine * 0.22, smoothstep(0.0, 0.06, s));
   vGlow = 0.0;
 }`;

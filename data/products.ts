@@ -26,7 +26,6 @@ export interface Product {
   accentHex: string;
   tintBg: string;
   packLabelPrint: string;
-  packNote?: string;
   shortDescription: string;
   culinaryUses: string[];
   searchAliases?: string[];
@@ -325,7 +324,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "thoyamalli-rice-flour",
-    slug: "thoyamalli-rice-flour",
+    slug: "thooyamalli-rice-flour",
     name: "Thooyamalli Rice Flour",
     collection: "Traditional Rice Flours",
     categories: ["rice-flour", "traditional-rice", "speciality-products"],
@@ -335,7 +334,6 @@ export const PRODUCTS: Product[] = [
     accentHex: "#1E436E",
     tintBg: "#ECF0F6",
     packLabelPrint: "Printed on the pack: 22g Protein • 15g Fibre",
-    packNote: "Packaged as Thooyamalli Rice Flour on front pouch label • Net Wt. 1 kg",
     shortDescription:
       "Delicate ivory heirloom rice milled silky fine for light idiyappam and appam.",
     culinaryUses: [
@@ -573,3 +571,9 @@ export function getProductsByCategory(category: CategorySlug): Product[] {
 export function getProductById(id: string): Product | undefined {
   return PRODUCTS.find((product) => product.id === id);
 }
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return PRODUCTS.find((product) => product.slug === slug);
+}
+
+export const productHref = (product: Product) => `/products/${product.slug}`;

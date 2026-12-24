@@ -32,18 +32,18 @@ export function SunriseSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[92svh] lg:min-h-[104vh] flex-col items-center overflow-hidden bg-[#FAF5E9]"
+      className="relative flex min-h-[92svh] lg:min-h-[104vh] flex-col items-center overflow-hidden"
     >
       <div
         ref={skyRef}
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#FAF5E9] via-[#F8E6BC] to-[#EDBF68]"
+        className="absolute inset-0 -z-20 bg-gradient-to-b from-[#FAF5E9] via-[#F8E6BC] to-[#EDBF68]"
       />
       <div
         ref={sunRef}
         aria-hidden="true"
         style={{ transform: "translate(-50%, 0)" }}
-        className="absolute top-[10%] left-1/2 aspect-square will-change-transform w-[min(74vh,96vw)] rounded-full bg-[radial-gradient(circle_at_50%_32%,#FBE3A6,#EFC163_58%,#E0A63F)] shadow-[0_0_140px_50px_rgba(239,193,99,0.5)]"
+        className="absolute top-[10%] left-1/2 -z-20 aspect-square will-change-transform w-[min(74vh,96vw)] rounded-full bg-[radial-gradient(circle_at_50%_32%,#FBE3A6,#EFC163_58%,#E0A63F)] shadow-[0_0_140px_50px_rgba(239,193,99,0.5)]"
       />
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 pt-[12vh] lg:pt-[13vh] text-center">

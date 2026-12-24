@@ -7,6 +7,20 @@
 /* Tall enough for a full story card to stay readable while the next one covers it. */
 @custom-variant tall (@media (min-height: 700px) and (prefers-reduced-motion: no-preference));
 
+/*
+ * A section's own colour, painted on ::before beneath the falling grain (which sits at
+ * z-index -10). Add the colour with before:bg-*. The section must not become a stacking
+ * context of its own, so no opacity, transform or sticky on it.
+ */
+@utility ground {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -20;
+  }
+}
+
 @theme inline {
   --font-serif: var(--font-cormorant), Georgia, Cambria, "Times New Roman", serif;
   --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;

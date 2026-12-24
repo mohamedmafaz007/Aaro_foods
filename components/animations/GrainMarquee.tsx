@@ -58,7 +58,7 @@ export function GrainMarquee() {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className="relative overflow-hidden bg-[#FAF5E9] pt-6 pb-10 select-none sm:pb-14"
+      className="relative overflow-hidden pt-6 pb-10 select-none sm:pb-14"
     >
       {ROWS.map((row, r) => (
         <div

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { GrainPour } from "@/components/navigation/GrainPour";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -17,7 +18,11 @@ const manrope = Manrope({
   display: "swap",
 });
 
+/** Vercel tells the build which address the site will have. */
+const HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(HOST ? `https://${HOST}` : "http://localhost:3000"),
   title: "Aaro Foods — Healthy Food Healthy Today | Wholesome Flours, Rice & Millets",
   description:
     "Discover Aaro Foods' complete 24-product pantry range of everyday staples, heirloom traditional rice flours, and nutritious millet varieties crafted for daily kitchens.",
@@ -46,6 +51,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <GrainPour />
       </body>
     </html>
   );

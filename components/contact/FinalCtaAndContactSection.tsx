@@ -2,8 +2,8 @@
 
 import { useRef, useState } from "react";
 import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
-import { GrainField } from "@/components/animations/GrainField";
 import { Reveal, RevealHeading, Words } from "@/components/animations/Reveal";
+import { useSite } from "@/components/layout/SiteShell";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { BRAND_INFO } from "@/data/brand";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
@@ -17,10 +17,6 @@ import {
 import { smoothstep } from "@/lib/math";
 import { EnquiryForm } from "./EnquiryForm";
 
-interface FinalCtaAndContactSectionProps {
-  selectedProduct?: string;
-}
-
 const { phoneDisplay, addressLines, hours } = BRAND_INFO.contact;
 
 const EMPTY_DRAFT: EnquiryDetails = {
@@ -31,9 +27,8 @@ const EMPTY_DRAFT: EnquiryDetails = {
   message: "",
 };
 
-export function FinalCtaAndContactSection({
-  selectedProduct,
-}: FinalCtaAndContactSectionProps) {
+export function FinalCtaAndContactSection() {
+  const { enquiryProduct } = useSite();
   const cardSlotRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const [draft, setDraft] = useState(EMPTY_DRAFT);
@@ -54,10 +49,8 @@ export function FinalCtaAndContactSection({
   return (
     <section
       id="contact"
-      className="relative overflow-x-clip bg-gradient-to-b from-[#123D28] via-[#0B3B25] to-[#073B27] pt-14 pb-10 text-[#FAF5E9] sm:pt-20 sm:pb-14"
+      className="ground relative overflow-x-clip before:bg-gradient-to-b before:from-[#123D28] before:via-[#0B3B25] before:to-[#073B27] pt-14 pb-10 text-[#FAF5E9] sm:pt-20 sm:pb-14"
     >
-      <GrainField tone="dark" density={0.7} />
-
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <RevealHeading className="font-serif text-[2.75rem] leading-[1.02] font-semibold tracking-tight text-[#FAF5E9] sm:text-6xl">
@@ -81,7 +74,7 @@ export function FinalCtaAndContactSection({
           >
             <div className="p-6 sm:p-9">
               <EnquiryForm
-                selectedProduct={selectedProduct}
+                selectedProduct={enquiryProduct}
                 variant="dark"
                 idPrefix="contact-enquiry"
                 onDraftChange={setDraft}

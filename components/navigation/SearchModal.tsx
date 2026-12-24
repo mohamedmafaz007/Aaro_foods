@@ -4,19 +4,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { PRODUCTS, Product } from "@/data/products";
+import { ProductLink } from "@/components/products/ProductLink";
+import { PRODUCTS } from "@/data/products";
 
 interface SearchModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSelectProduct: (product: Product) => void;
 }
 
-export function SearchModal({
-  isOpen,
-  onClose,
-  onSelectProduct,
-}: SearchModalProps) {
+export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -132,12 +128,9 @@ export function SearchModal({
                 <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {results.map((product) => (
                     <li key={product.id}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onClose();
-                          onSelectProduct(product);
-                        }}
+                      <ProductLink
+                        product={product}
+                        onClick={onClose}
                         className="group flex w-full items-center gap-3.5 rounded-2xl border border-[#123D28]/10 bg-white/75 p-3 text-left transition-all hover:border-[#397A3D]/45 hover:bg-white hover:shadow-sm"
                       >
                         <div
@@ -164,7 +157,7 @@ export function SearchModal({
                           </span>
                         </div>
                         <ArrowRight className="h-4 w-4 shrink-0 text-[#123D28]/40 transition-transform group-hover:translate-x-0.5 group-hover:text-[#123D28]" />
-                      </button>
+                      </ProductLink>
                     </li>
                   ))}
                 </ul>

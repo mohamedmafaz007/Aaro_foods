@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { RotateCcw, Search } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -11,37 +11,56 @@ import {
   CategorySlug,
   HERO_STAPLES,
   PRODUCTS,
-  Product,
   getProductsByCategory,
 } from "@/data/products";
 import { scrollToTarget } from "@/hooks/useSmoothScroll";
+import { useSite } from "@/components/layout/SiteShell";
+import { setCategory, useCategory } from "@/hooks/useCategory";
 import { ProductCard } from "./ProductCard";
-
-interface FeaturedProductsSectionProps {
-  activeCategory: CategorySlug;
-  onCategoryChange: (category: CategorySlug) => void;
-  onViewProduct: (product: Product) => void;
-  onEnquireProduct: (productName: string) => void;
-}
+import { ProductLink } from "./ProductLink";
 
 /* Full rows only: eight packs two-up on phones, nine packs three-up on tablets. */
 const SMALL_SCREEN_COUNT = 9;
 const trimClass = (index: number) =>
   index >= SMALL_SCREEN_COUNT ? "max-lg:hidden" : index === 8 ? "max-md:hidden" : "";
 
-export function FeaturedProductsSection({
-  activeCategory,
-  onCategoryChange,
-  onViewProduct,
-  onEnquireProduct,
-}: FeaturedProductsSectionProps) {
+export function FeaturedProductsSection() {
+  const { openEnquiry } = useSite();
+  const activeCategory = useCategory();
   const [searchQuery, setSearchQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
   const filterBarRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+
+  /* The green pill slides to the chosen filter. */
+  useLayoutEffect(() => {
+    const pill = pillRef.current;
+    const list = pill?.parentElement;
+    if (!pill || !list) return;
+    const place = () => {
+      const tab = list.querySelector<HTMLElement>("[aria-selected=true]");
+      if (!tab) return;
+      pill.style.width = `${tab.offsetWidth}px`;
+      pill.style.height = `${tab.offsetHeight}px`;
+      pill.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`;
+    };
+    place();
+    // From the second placing on it moves instead of jumping.
+    const glide = requestAnimationFrame(() => {
+      pill.style.transition =
+        "transform 420ms cubic-bezier(0.3, 1.2, 0.4, 1), width 420ms cubic-bezier(0.3, 1.2, 0.4, 1)";
+    });
+    const sizes = new ResizeObserver(place);
+    sizes.observe(list);
+    return () => {
+      cancelAnimationFrame(glide);
+      sizes.disconnect();
+    };
+  }, [activeCategory]);
 
   /* The filter bar follows you down the shelf; choosing a filter returns to its top. */
   const chooseCategory = (category: CategorySlug) => {
-    onCategoryChange(category);
+    setCategory(category);
     const anchor = filterBarRef.current?.parentElement;
     if (anchor && anchor.getBoundingClientRect().top < 0) scrollToTarget(anchor, -76);
   };
@@ -69,14 +88,14 @@ export function FeaturedProductsSection({
     !showAll && !searchQuery.trim() && filteredProducts.length > SMALL_SCREEN_COUNT + 3;
 
   const resetFilters = () => {
-    onCategoryChange("all");
+    setCategory("all");
     setSearchQuery("");
   };
 
   return (
     <section
       id="products"
-      className="aaro-paper-grain relative bg-[#FAF5E9] pt-16 pb-20 sm:pt-20 sm:pb-24"
+      className="aaro-paper-grain relative pt-16 pb-20 sm:pt-20 sm:pb-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Intro beside the five everyday staples, standing on their shelf */}
@@ -109,7 +128,7 @@ export function FeaturedProductsSection({
             </div>
           </div>
 
-          <StapleShelf onViewProduct={onViewProduct} />
+          <StapleShelf />
         </div>
 
         {/* Filters and grid share a parent so the bar can stick for the whole shelf */}
@@ -121,8 +140,13 @@ export function FeaturedProductsSection({
           <div
             role="tablist"
             aria-label="Filter products by category"
-            className="aaro-scroll-none flex items-center gap-2 overflow-x-auto lg:flex-wrap"
+            className="aaro-scroll-none relative flex items-center gap-2 overflow-x-auto lg:flex-wrap"
           >
+            <span
+              ref={pillRef}
+              aria-hidden="true"
+              className="absolute top-0 left-0 rounded-full bg-[#123D28]"
+            />
             {FILTER_TABS.map((tab) => {
               const isActive = activeCategory === tab.id;
               return (
@@ -134,17 +158,10 @@ export function FeaturedProductsSection({
                   onClick={() => chooseCategory(tab.id)}
                   className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] lg:py-2 font-semibold transition-colors ${
                     isActive
-                      ? "text-[#FAF5E9]"
+                      ? "border border-transparent text-[#FAF5E9]"
                       : "border border-[#123D28]/15 bg-white/75 text-[#1E2A20]/85 hover:border-[#123D28]/40 hover:bg-white"
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="aaroActiveFilterPill"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#123D28]"
-                    />
-                  )}
                   <span className="relative z-10 flex items-center gap-1.5">
                     <span>{tab.label}</span>
                     <span
@@ -189,8 +206,7 @@ export function FeaturedProductsSection({
                 product={product}
                 index={index}
                 className={isTrimmed ? trimClass(index) : ""}
-                onViewProduct={onViewProduct}
-                onEnquireProduct={onEnquireProduct}
+                onEnquireProduct={openEnquiry}
               />
             ))}
             </AnimatePresence>
@@ -214,7 +230,7 @@ export function FeaturedProductsSection({
 }
 
 /** The five everyday staples drop onto a wooden shelf one after another. */
-function StapleShelf({ onViewProduct }: { onViewProduct: (product: Product) => void }) {
+function StapleShelf() {
   return (
     <motion.div initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.4 }}>
       <ul className="flex items-end justify-center px-[3%]">
@@ -232,9 +248,8 @@ function StapleShelf({ onViewProduct }: { onViewProduct: (product: Product) => v
             }}
             className="relative -mx-[1.2%] min-w-0 flex-1 hover:z-10 focus-within:z-10"
           >
-            <button
-              type="button"
-              onClick={() => onViewProduct(staple)}
+            <ProductLink
+              product={staple}
               aria-label={`View ${staple.name}`}
               className="group block w-full origin-bottom transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-3 hover:scale-[1.12] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#123D28]"
             >
@@ -242,10 +257,11 @@ function StapleShelf({ onViewProduct }: { onViewProduct: (product: Product) => v
                 src={staple.image}
                 alt=""
                 width={400}
-                height={420}
-                className="block h-auto w-full"
+                height={437}
+                // The shape of the tallest pack, so the shelf keeps its height while pictures load.
+                className="block aspect-[400/437] w-full object-contain object-bottom"
               />
-            </button>
+            </ProductLink>
           </motion.li>
         ))}
       </ul>

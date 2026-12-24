@@ -7,26 +7,21 @@ import { Reveal, RevealHeading, Words } from "@/components/animations/Reveal";
 import { SectionLabel } from "@/components/ui/Kernel";
 import { CATEGORIES, CategoryCardItem } from "@/data/categories";
 import { CategorySlug, getProductsByCategory } from "@/data/products";
+import { setCategory } from "@/hooks/useCategory";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { scrollToTarget } from "@/hooks/useSmoothScroll";
 import { smoothstep } from "@/lib/math";
 
-interface CategoryDiscoverySectionProps {
-  onSelectCategory: (category: CategorySlug) => void;
-}
-
-export function CategoryDiscoverySection({
-  onSelectCategory,
-}: CategoryDiscoverySectionProps) {
+export function CategoryDiscoverySection() {
   const handleChoose = (category: CategorySlug) => {
-    onSelectCategory(category);
+    setCategory(category);
     scrollToTarget("#products", -74);
   };
 
   return (
     <section
       id="categories"
-      className="relative overflow-x-clip bg-[#F8F1E1] py-16 sm:py-20"
+      className="ground relative overflow-x-clip py-16 before:bg-[#F8F1E1] sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end lg:gap-5">

@@ -132,7 +132,7 @@ export function PinnedStorySection() {
   };
 
   return (
-    <section id="story-pin" data-scroll-scene ref={sectionRef} className="relative bg-[#FAF5E9] stage:h-[280vh]">
+    <section id="story-pin" data-scroll-scene ref={sectionRef} className="relative stage:h-[280vh]">
       <div
         data-flight-stage="to"
         className="relative py-16 sm:py-20 stage:sticky stage:top-0 stage:flex stage:h-screen stage:flex-col stage:overflow-hidden stage:pt-24 stage:pb-6"

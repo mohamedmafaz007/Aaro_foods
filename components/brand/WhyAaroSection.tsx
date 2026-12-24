@@ -43,7 +43,7 @@ const CALLOUTS = [
 /** The four reasons, each shown with the packs that prove it. */
 export function WhyAaroSection() {
   return (
-    <section className="overflow-x-clip bg-[#F3EAD8] py-20 sm:py-24 stage:bg-[linear-gradient(#EFD3A0,#F3EAD8_24rem)]">
+    <section className="ground relative overflow-x-clip py-20 before:bg-[#F3EAD8] sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
           <div>

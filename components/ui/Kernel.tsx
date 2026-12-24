@@ -14,12 +14,13 @@ export function SectionLabel({
   tone = "light",
 }: {
   children: React.ReactNode;
-  tone?: "light" | "dark";
+  /** "wall" stays readable on the kitchen wall from morning to dusk. */
+  tone?: "light" | "dark" | "wall";
 }) {
   return (
     <p
       className={`flex items-center gap-2 text-sm font-semibold ${
-        tone === "dark" ? "text-[#E4B65A]" : "text-[#397A3D]"
+        { light: "text-[#397A3D]", dark: "text-[#E4B65A]", wall: "text-[#0E3221]" }[tone]
       }`}
     >
       <Kernel className="h-4 w-2 rotate-[24deg] text-[#D6A342]" />

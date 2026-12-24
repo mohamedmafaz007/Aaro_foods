@@ -1,15 +1,17 @@
 "use client";
 
 import { ReactNode } from "react";
+import Link from "next/link";
 import { Play } from "lucide-react";
 import { Reveal, RevealHeading, Words } from "@/components/animations/Reveal";
 import { Kernel } from "@/components/ui/Kernel";
-import { pourToSection } from "@/components/navigation/SectionPour";
+import { pourToSection } from "@/components/navigation/GrainPour";
+import { isPlainClick } from "@/components/products/ProductLink";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { BRAND_INFO } from "@/data/brand";
 import { CATEGORIES } from "@/data/categories";
 import { NAV_ITEMS } from "@/data/navigation";
-import { CategorySlug } from "@/data/products";
+import { setCategory } from "@/hooks/useCategory";
 import { scrollToTarget } from "@/hooks/useSmoothScroll";
 import { DIRECTIONS_HREF, TEL_HREF, whatsappHref } from "@/lib/contact";
 import { GrainWordmark } from "./GrainWordmark";
@@ -17,9 +19,9 @@ import { GrainWordmark } from "./GrainWordmark";
 const { phoneDisplay, addressLines, hours } = BRAND_INFO.contact;
 
 interface FooterSectionProps {
-  onSelectCategory: (category: CategorySlug) => void;
   onOpenLegal: (docType: "privacy" | "terms") => void;
-  onReplayOpening: () => void;
+  /** Only the home page has an opening to replay. */
+  onReplayOpening?: () => void;
 }
 
 const LINK =
@@ -37,16 +39,7 @@ function GrainLabel({ children }: { children: ReactNode }) {
   );
 }
 
-export function FooterSection({
-  onSelectCategory,
-  onOpenLegal,
-  onReplayOpening,
-}: FooterSectionProps) {
-  const handleCategoryClick = (category: CategorySlug) => {
-    onSelectCategory(category);
-    scrollToTarget("#products", -74);
-  };
-
+export function FooterSection({ onOpenLegal, onReplayOpening }: FooterSectionProps) {
   return (
     <footer className="relative overflow-hidden bg-gradient-to-b from-[#073B27] via-[#052A1B] to-[#04251A] pt-10 text-[#FAF5E9]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -75,16 +68,16 @@ export function FooterSection({
             <ul className="mt-3 text-sm text-[#FAF5E9]/80">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
+                  <Link
+                    href={`/${item.href}`}
                     onClick={(e) => {
-                      e.preventDefault();
-                      pourToSection(item.href, e.currentTarget);
+                      if (!isPlainClick(e)) return;
+                      if (pourToSection(item.href, e.currentTarget)) e.preventDefault();
                     }}
                     className={LINK}
                   >
                     <GrainLabel>{item.label}</GrainLabel>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -98,9 +91,18 @@ export function FooterSection({
             <ul className="mt-3 text-sm text-[#FAF5E9]/80">
               {CATEGORIES.map((category) => (
                 <li key={category.id}>
-                  <button
-                    type="button"
-                    onClick={() => handleCategoryClick(category.id)}
+                  <Link
+                    href="/#products"
+                    onClick={(e) => {
+                      if (!isPlainClick(e)) return;
+                      setCategory(category.id);
+                      if (document.querySelector("#products")) {
+                        e.preventDefault();
+                        scrollToTarget("#products", -74);
+                      } else if (pourToSection("#products", e.currentTarget, category.name)) {
+                        e.preventDefault();
+                      }
+                    }}
                     className={LINK}
                   >
                     <GrainLabel>
@@ -109,7 +111,7 @@ export function FooterSection({
                         ({category.count})
                       </span>
                     </GrainLabel>
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -157,6 +159,7 @@ export function FooterSection({
       <div className="bg-[#031C11]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-x-6 gap-y-3 px-4 pt-3 pb-24 text-[13px] text-[#FAF5E9]/75 sm:px-6 sm:pb-10 lg:flex-row lg:px-8 lg:pr-28 lg:pb-6 min-[1460px]:pr-8">
           <p>&copy; {new Date().getFullYear()} Aaro Foods. All rights reserved.</p>
+          {onReplayOpening && (
           <button
             type="button"
             onClick={onReplayOpening}
@@ -167,6 +170,7 @@ export function FooterSection({
             </span>
             Watch the opening again
           </button>
+          )}
           <div className="flex items-center gap-6">
             <button
               type="button"

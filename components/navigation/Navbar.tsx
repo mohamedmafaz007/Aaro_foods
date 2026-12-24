@@ -1,25 +1,30 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { MouseEvent, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Menu, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { NAV_ITEMS } from "@/data/navigation";
 import { useActiveSection } from "@/hooks/useScrollAnimations";
+import { isPlainClick } from "@/components/products/ProductLink";
 import { LOGO_SIZES } from "@/lib/grains";
-import { pourToSection } from "./SectionPour";
+import { pourToSection } from "./GrainPour";
 
 interface NavbarProps {
   onOpenSearch: () => void;
   onOpenEnquiry: (productName?: string) => void;
+  /** Section to mark as current on pages other than the home page. */
+  current?: string;
 }
 
-export function Navbar({ onOpenSearch, onOpenEnquiry }: NavbarProps) {
+export function Navbar({ onOpenSearch, onOpenEnquiry, current }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const sectionIds = useMemo(() => NAV_ITEMS.map((item) => item.sectionId), []);
-  const activeSection = useActiveSection(sectionIds);
+  const scrolledTo = useActiveSection(sectionIds);
+  const activeSection = current ?? scrolledTo;
 
   useEffect(() => {
     const onScroll = () => {
@@ -44,16 +49,17 @@ export function Navbar({ onOpenSearch, onOpenEnquiry }: NavbarProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen, onOpenSearch]);
 
-  const handleNavClick = (href: string, link: HTMLElement) => {
+  const handleNavClick = (e: MouseEvent, href: string) => {
+    if (!isPlainClick(e)) return;
     setMobileOpen(false);
-    pourToSection(href, link);
+    if (pourToSection(href, e.currentTarget)) e.preventDefault();
   };
 
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
-          scrolled
+          scrolled || current
             ? "border-b border-[#123D28]/10 bg-[#FAF5E9] shadow-[0_8px_30px_rgba(18,61,40,0.06)]"
             : "bg-transparent"
         }`}
@@ -63,12 +69,9 @@ export function Navbar({ onOpenSearch, onOpenEnquiry }: NavbarProps) {
           className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
         >
           {/* Left: Authentic Background-Removed Aaro Foods Logo */}
-          <a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick("#home", e.currentTarget);
-            }}
+          <Link
+            href="/#home"
+            onClick={(e) => handleNavClick(e, "#home")}
             aria-label="Aaro Foods Home"
             className="group relative flex shrink-0 items-center py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#123D28]"
           >
@@ -82,7 +85,7 @@ export function Navbar({ onOpenSearch, onOpenEnquiry }: NavbarProps) {
               data-nav-logo
               className="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:h-12"
             />
-          </a>
+          </Link>
 
           {/* Center: Editorial Navigation Links */}
           <ul className="hidden items-center gap-7 lg:flex xl:gap-8">
@@ -90,12 +93,9 @@ export function Navbar({ onOpenSearch, onOpenEnquiry }: NavbarProps) {
               const isActive = activeSection === item.sectionId;
               return (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item.href, e.currentTarget);
-                    }}
+                  <Link
+                    href={`/${item.href}`}
+                    onClick={(e) => handleNavClick(e, item.href)}
                     className={`group relative py-2 text-[13.5px] font-medium tracking-[0.04em] transition-colors ${
                       isActive
                         ? "text-[#123D28]"
@@ -111,7 +111,7 @@ export function Navbar({ onOpenSearch, onOpenEnquiry }: NavbarProps) {
                           : "scale-x-0 group-hover:scale-x-100"
                       }`}
                     />
-                  </a>
+                  </Link>
                 </li>
               );
             })}
@@ -199,12 +199,9 @@ export function Navbar({ onOpenSearch, onOpenEnquiry }: NavbarProps) {
                     const isActive = activeSection === item.sectionId;
                     return (
                       <li key={item.href}>
-                        <a
-                          href={item.href}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleNavClick(item.href, e.currentTarget);
-                          }}
+                        <Link
+                          href={`/${item.href}`}
+                          onClick={(e) => handleNavClick(e, item.href)}
                           className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-medium transition-colors ${
                             isActive
                               ? "bg-[#123D28] text-[#FAF5E9]"
@@ -215,7 +212,7 @@ export function Navbar({ onOpenSearch, onOpenEnquiry }: NavbarProps) {
                           <span className="text-[13px] opacity-60">
                             Go
                           </span>
-                        </a>
+                        </Link>
                       </li>
                     );
                   })}

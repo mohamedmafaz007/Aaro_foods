@@ -4,10 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
-import { GrainField } from "@/components/animations/GrainField";
 import { Reveal, RevealHeading, Words } from "@/components/animations/Reveal";
+import { ProductLink } from "@/components/products/ProductLink";
 import { BRAND_INFO } from "@/data/brand";
-import { HERO_STAPLES, Product } from "@/data/products";
+import { HERO_STAPLES } from "@/data/products";
 import { usePointerTilt } from "@/hooks/usePointerTilt";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { scrollToTarget } from "@/hooks/useSmoothScroll";
@@ -17,7 +17,6 @@ import { clamp01, lerp, smoothstep, wrapCentered } from "@/lib/math";
 interface HeroSectionProps {
   /** True once the splash curtain starts lifting. */
   introReady: boolean;
-  onSelectProduct: (product: Product) => void;
 }
 
 const TOTAL = HERO_STAPLES.length;
@@ -28,7 +27,7 @@ const withDwell = (v: number) => {
   return lerp(v, base + smoothstep(v - base), 0.75);
 };
 
-export function HeroSection({ introReady, onSelectProduct }: HeroSectionProps) {
+export function HeroSection({ introReady }: HeroSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [autoplay, setAutoplay] = useState(true);
 
@@ -37,7 +36,7 @@ export function HeroSection({ introReady, onSelectProduct }: HeroSectionProps) {
   const ringRef = useRef<HTMLDivElement>(null);
   const discRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
-  const pouchRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const pouchRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const tickRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const touchX = useRef<number | null>(null);
 
@@ -181,14 +180,12 @@ export function HeroSection({ introReady, onSelectProduct }: HeroSectionProps) {
       id="home"
       data-scroll-scene
       ref={sectionRef}
-      className="relative bg-gradient-to-b from-[#F6EBD3] via-[#F9F1E0] to-[#FAF5E9] stage:h-[250vh]"
+      className="ground relative before:bg-gradient-to-b before:from-[#F6EBD3] before:via-[#F9F1E0] before:to-[#FAF5E9] stage:h-[250vh]"
     >
       <div
         data-flight-stage="from"
         className="relative flex min-h-[92vh] flex-col overflow-x-clip pt-24 pb-10 stage:sticky stage:top-0 stage:h-screen stage:min-h-0 stage:pt-20 stage:pb-0"
       >
-        <GrainField tone="light" />
-
         <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-6 lg:px-8">
           {/* Copy */}
           <div className="lg:col-span-6">
@@ -268,13 +265,12 @@ export function HeroSection({ introReady, onSelectProduct }: HeroSectionProps) {
                     {activeProduct.shortDescription}
                   </p>
                 </motion.div>
-                <button
-                  type="button"
-                  onClick={() => onSelectProduct(activeProduct)}
+                <ProductLink
+                  product={activeProduct}
                   className="shrink-0 rounded-full border border-[#123D28]/25 bg-white/70 px-4 py-2 text-[13px] font-semibold text-[#123D28] transition-colors duration-300 hover:bg-[#123D28] hover:text-[#FAF5E9]"
                 >
                   Inspect pack
-                </button>
+                </ProductLink>
               </div>
             </Reveal>
           </div>
@@ -314,14 +310,18 @@ export function HeroSection({ introReady, onSelectProduct }: HeroSectionProps) {
                 {HERO_STAPLES.map((staple, i) => {
                   const isActive = i === activeIndex;
                   return (
-                    <button
+                    <ProductLink
                       key={staple.id}
+                      product={staple}
                       ref={(el) => {
                         pouchRefs.current[i] = el;
                       }}
                       data-flight-pack={i === 0 ? "from" : undefined}
-                      type="button"
-                      onClick={() => (isActive ? onSelectProduct(staple) : turnTo(i))}
+                      onClick={(e) => {
+                        if (isActive) return;
+                        e.preventDefault();
+                        turnTo(i);
+                      }}
                       aria-label={
                         isActive ? `View ${staple.name} details` : `Bring ${staple.name} to front`
                       }
@@ -336,7 +336,7 @@ export function HeroSection({ introReady, onSelectProduct }: HeroSectionProps) {
                         loading={i === 0 ? undefined : "eager"}
                         className="pouch-drop-shadow h-full w-full object-contain"
                       />
-                    </button>
+                    </ProductLink>
                   );
                 })}
               </div>
@@ -398,13 +398,12 @@ export function HeroSection({ introReady, onSelectProduct }: HeroSectionProps) {
                   {activeProduct.shortDescription}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => onSelectProduct(activeProduct)}
+              <ProductLink
+                product={activeProduct}
                 className="shrink-0 rounded-full border border-[#123D28]/25 bg-white/70 px-5 py-2.5 text-[13px] font-semibold text-[#123D28]"
               >
                 Inspect
-              </button>
+              </ProductLink>
             </div>
           </div>
         </div>

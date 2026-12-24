@@ -9,15 +9,12 @@ import { Reveal, RevealHeading, Words } from "@/components/animations/Reveal";
 import { SectionLabel } from "@/components/ui/Kernel";
 import { PouchSheen } from "@/components/ui/PouchSheen";
 import { SHOWCASE_SPOTLIGHTS } from "@/data/brand";
-import { PRODUCTS, Product } from "@/data/products";
+import { useSite } from "@/components/layout/SiteShell";
+import { ProductLink } from "@/components/products/ProductLink";
+import { PRODUCTS } from "@/data/products";
 import { usePointerTilt } from "@/hooks/usePointerTilt";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { smoothstep } from "@/lib/math";
-
-interface InteractiveShowcaseSectionProps {
-  onViewProduct: (product: Product) => void;
-  onEnquireProduct: (productName: string) => void;
-}
 
 const packVariants = {
   enter: (dir: number) => ({ opacity: 0, x: dir * 130, rotateY: dir * 65, scale: 0.86 }),
@@ -25,10 +22,8 @@ const packVariants = {
   exit: (dir: number) => ({ opacity: 0, x: dir * -130, rotateY: dir * -65, scale: 0.86 }),
 };
 
-export function InteractiveShowcaseSection({
-  onViewProduct,
-  onEnquireProduct,
-}: InteractiveShowcaseSectionProps) {
+export function InteractiveShowcaseSection() {
+  const { openEnquiry } = useSite();
   const [[activeIdx, direction], setActive] = useState<[number, number]>([0, 1]);
   const sectionRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -67,7 +62,7 @@ export function InteractiveShowcaseSection({
   usePointerTilt(packAreaRef, packRef, 12);
 
   return (
-    <section ref={sectionRef} className="relative bg-[#FAF5E9] text-[#FAF5E9]">
+    <section ref={sectionRef} className="relative text-[#FAF5E9]">
       <div
         ref={panelRef}
         className="relative overflow-hidden bg-gradient-to-b from-[#123D28] via-[#0B3B25] to-[#073B27] py-20 sm:py-24 lg:py-28"
@@ -81,7 +76,7 @@ export function InteractiveShowcaseSection({
           Aaro Foods
         </div>
 
-        <GrainField tone="dark" />
+        <GrainField ears={false} density={0.8} />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -120,13 +115,12 @@ export function InteractiveShowcaseSection({
                         >
                           {item.product.name}
                         </span>
-                        {isSelected && (
-                          <motion.span
-                            layoutId="spotlightMarker"
-                            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                            className="absolute inset-y-3.5 left-0 w-1 rounded-full bg-[#D6A342]"
-                          />
-                        )}
+                        <span
+                          aria-hidden="true"
+                          className={`absolute inset-y-3.5 left-0 w-1 rounded-full bg-[#D6A342] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                            isSelected ? "scale-y-100" : "scale-y-0"
+                          }`}
+                        />
                       </button>
                     );
                   })}
@@ -148,17 +142,16 @@ export function InteractiveShowcaseSection({
                 </motion.div>
 
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onViewProduct(current.product)}
+                  <ProductLink
+                    product={current.product}
                     className="inline-flex items-center gap-2 rounded-full bg-[#D6A342] px-6 py-3 text-sm font-semibold text-[#073B27] transition-colors duration-300 hover:bg-[#F0D49A]"
                   >
                     <Eye className="h-4 w-4" />
                     Inspect this pack
-                  </button>
+                  </ProductLink>
                   <button
                     type="button"
-                    onClick={() => onEnquireProduct(current.product.name)}
+                    onClick={() => openEnquiry(current.product.name)}
                     className="group inline-flex items-center gap-2 rounded-full border border-[#FAF5E9]/35 px-6 py-3 text-sm font-semibold text-[#FAF5E9] transition-colors duration-300 hover:border-[#D6A342] hover:text-[#E4B65A]"
                   >
                     Request enquiry

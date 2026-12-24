@@ -1,6 +1,6 @@
 # Aaro_foods
 
-The Aaro Foods website: a one-page Next.js 15 site with 24 products, scroll animations and enquiries over WhatsApp.
+The Aaro Foods website, made with Next.js 15: a home page, a page for each of the 24 products, scroll animations and enquiries over WhatsApp.
 
 ## Run it on your computer
 
@@ -33,7 +33,8 @@ Each push to `main` then updates the live site.
 | What | File |
 | --- | --- |
 | Phone, WhatsApp number, address, opening hours | `data/brand.ts` |
-| Products | `data/products.ts` |
+| Products (each one gets its own page at `/products/<slug>`) | `data/products.ts` |
+| Colour and shape of the grain that falls for each product | `lib/looks.ts` |
 | Categories | `data/categories.ts` |
 | Menu, privacy and terms text | `data/navigation.ts` |
 | Pictures | `public/images` |
