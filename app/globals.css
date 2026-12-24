@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+/* Large screens with motion allowed: sticky scroll scenes. Mirrors STAGE_QUERY in lib/gsap.ts. */
+@custom-variant stage (@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference));
+/* Laptop windows with little height to spare. */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 699px));
+/* Tall enough for a full story card to stay readable while the next one covers it. */
+@custom-variant tall (@media (min-height: 700px) and (prefers-reduced-motion: no-preference));
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+
+  --color-forest: #123D28;
+  --color-deep-green: #073B27;
+  --color-pine-dark: #052A1B;
+  --color-natural-green: #397A3D;
+  --color-wheat: #D6A342;
+  --color-cream: #FAF5E9;
+  --color-splash: #FBF7EB;
+  --color-beige: #F0E6D3;
+  --color-ink: #1E2A20;
+  --color-muted: #4E5B50;
+}
+
+:root {
+  --bg-splash: #FBF7EB;
+  --bg-cream: #FAF5E9;
+  --bg-beige: #F0E6D3;
+  --bg-forest: #123D28;
+  --bg-deep: #073B27;
+  --bg-pine: #052A1B;
+  --accent-wheat: #D6A342;
+  --accent-green: #397A3D;
+  --text-ink: #1E2A20;
+  --text-muted: #4E5B50;
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-x: clip;
+  background-color: var(--bg-cream);
+  color: var(--text-ink);
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--bg-cream);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Subtle natural paper grain across light editorial bands */
+.aaro-paper-grain {
+  /* A ready-made tile. A live SVG noise filter here is recomputed on every scroll. */
+  background-image: url("/images/backgrounds/paper-grain.png");
+}
+
+/* Contact shadow under product packs. Box shadows, because drop-shadow filters stutter when moving. */
+.pouch-drop-shadow {
+  box-shadow:
+    0 30px 28px -28px rgba(18, 61, 40, 0.5),
+    0 13px 12px -13px rgba(30, 42, 32, 0.4);
+}
+
+.pouch-drop-shadow-dark {
+  box-shadow: 0 38px 36px -36px rgba(0, 0, 0, 0.75);
+}
+
+/* Gloss that crosses a pack once when its card is hovered; costs nothing at rest */
+.pouch-sheen {
+  display: none;
+}
+
+@media (hover: hover) {
+  .group:hover .pouch-sheen {
+    display: block;
+  }
+}
+
+.pouch-sheen > span {
+  animation: pouch-sheen 950ms ease-out both;
+}
+
+@keyframes pouch-sheen {
+  from {
+    transform: translateX(-180%) rotate(18deg);
+  }
+  to {
+    transform: translateX(320%) rotate(18deg);
+  }
+}
+
+/* Sun disc behind the hero packs; --tone is written by the carousel */
+.hero-disc {
+  background: linear-gradient(
+    200deg,
+    #f8dc9c 5%,
+    color-mix(in oklab, var(--tone, #186f24) 34%, #f3cf86) 95%
+  );
+}
+
+.sun-rays {
+  background: repeating-conic-gradient(
+    rgba(228, 182, 90, 0.2) 0deg 6deg,
+    transparent 6deg 18deg
+  );
+  mask-image: radial-gradient(circle, transparent 28%, #000 30%, transparent 70%);
+}
+
+/* Primary buttons: wheat colour rises like a filling sack */
+.btn-fill {
+  background-image: linear-gradient(#d6a342, #d6a342);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0%;
+  transition:
+    background-size 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 260ms ease-out;
+}
+
+@media (hover: hover) {
+  .btn-fill:hover {
+    background-size: 100% 100%;
+    color: #073b27;
+  }
+}
+
+.scroll-hint {
+  animation: scroll-hint 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes scroll-hint {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.aaro-scroll-none {
+  scrollbar-width: none;
+}
+
+.aaro-scroll-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom subtle scrollbars for modal interiors */
+.aaro-scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.aaro-scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.aaro-scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(18, 61, 40, 0.22);
+  border-radius: 9999px;
+}
+
+html[data-splash-skipped="1"] [data-aaro-splash="true"] {
+  display: none !important;
+}
+
+/* The menu bar logo waits while the opening logo is on its way to that spot */
+html[data-splash-logo="flying"] [data-nav-logo] {
+  opacity: 0;
+}
+
+.splash-seed {
+  animation: splash-seed 850ms cubic-bezier(0.55, 0.05, 0.85, 0.5) both;
+}
+
+.splash-seed-glow {
+  animation: splash-seed-glow 1.4s ease-in-out infinite alternate;
+}
+
+[data-closing] .splash-seed {
+  animation: none;
+  opacity: 0;
+}
+
+.splash-skip {
+  animation: splash-skip 600ms ease-out 900ms both;
+}
+
+[data-leaving] .splash-skip {
+  animation: none;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+@keyframes splash-seed {
+  from {
+    transform: translateY(-58vh) rotate(-200deg);
+  }
+}
+
+@keyframes splash-seed-glow {
+  from {
+    opacity: 0.55;
+  }
+}
+
+@keyframes splash-skip {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aaro-splash="true"] {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

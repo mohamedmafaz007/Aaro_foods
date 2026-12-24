@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets
+.env*
+!.env.example
+
+# hosting
+.vercel/
+
+# logs and system files
+*.log
+.DS_Store
+Thumbs.db
+
+# original WhatsApp photos and video, not used by the site
+assests/
