@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { RotateCcw, Search } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -16,6 +16,7 @@ import {
 import { scrollToTarget } from "@/hooks/useSmoothScroll";
 import { useSite } from "@/components/layout/SiteShell";
 import { setCategory, useCategory } from "@/hooks/useCategory";
+import { DropScene } from "@/hooks/usePackDrop";
 import { PACK_QUALITY } from "@/lib/pictures";
 import { ProductCard } from "./ProductCard";
 import { ProductLink } from "./ProductLink";
@@ -32,6 +33,15 @@ export function FeaturedProductsSection() {
   const [showAll, setShowAll] = useState(false);
   const filterBarRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
+  const dropScene = useRef<DropScene>({ shelf: null, live: false });
+
+  useEffect(() => {
+    const scene = dropScene.current;
+    scene.live = true;
+    return () => {
+      scene.live = false;
+    };
+  }, []);
 
   /* The green pill slides to the chosen filter. */
   useLayoutEffect(() => {
@@ -129,7 +139,7 @@ export function FeaturedProductsSection() {
             </div>
           </div>
 
-          <StapleShelf />
+          <StapleShelf scene={dropScene} />
         </div>
 
         {/* Filters and grid share a parent so the bar can stick for the whole shelf */}
@@ -206,6 +216,7 @@ export function FeaturedProductsSection() {
                 key={product.id}
                 product={product}
                 index={index}
+                scene={dropScene}
                 className={isTrimmed ? trimClass(index) : ""}
                 onEnquireProduct={openEnquiry}
               />
@@ -230,11 +241,21 @@ export function FeaturedProductsSection() {
   );
 }
 
-/** The five everyday staples drop onto a wooden shelf one after another. */
-function StapleShelf() {
+/** The oak board, and how far below its back edge the packs stand, in percent of the shelf's width. */
+const SHELF = { width: 1700, height: 280, foot: 3.6 };
+
+/** The five everyday staples drop onto a wooden shelf, and from there into their cards. */
+function StapleShelf({ scene }: { scene: RefObject<DropScene> }) {
   return (
-    <motion.div initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.4 }}>
-      <ul className="flex items-end justify-center px-[3%]">
+    <motion.div
+      ref={(shelf: HTMLDivElement | null) => {
+        scene.current.shelf = shelf;
+      }}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, amount: 0.3 }}
+    >
+      <ul className="relative z-[1] flex items-end justify-center px-[3%]">
         {HERO_STAPLES.map((staple, i) => (
           <motion.li
             key={staple.id}
@@ -244,7 +265,7 @@ function StapleShelf() {
                 opacity: 1,
                 y: 0,
                 rotate: 0,
-                transition: { type: "spring", stiffness: 120, damping: 13, delay: i * 0.11 },
+                transition: { type: "spring", stiffness: 190, damping: 17, delay: i * 0.07 },
               },
             }}
             className="relative -mx-[1.2%] min-w-0 flex-1 hover:z-10 focus-within:z-10"
@@ -255,6 +276,7 @@ function StapleShelf() {
               className="group block w-full origin-bottom transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-3 hover:scale-[1.12] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#123D28]"
             >
               <Image
+                data-shelf-pack={staple.slug}
                 src={staple.image}
                 quality={PACK_QUALITY}
                 alt=""
@@ -267,11 +289,17 @@ function StapleShelf() {
           </motion.li>
         ))}
       </ul>
-      <div
-        aria-hidden="true"
-        className="h-4 rounded-[5px] bg-gradient-to-b from-[#CB9550] to-[#A06D2C] shadow-[0_18px_26px_-8px_rgba(94,60,20,0.4)]"
+      {/* The packs stand on the top of the board, a little behind its front edge */}
+      <Image
+        src="/images/scenes/oak-shelf.webp"
+        alt=""
+        width={SHELF.width}
+        height={SHELF.height}
+        sizes="(min-width: 1280px) 700px, (min-width: 1024px) 54vw, 100vw"
+        className="relative left-1/2 w-[108%] max-w-none -translate-x-1/2"
+        style={{ marginTop: `-${SHELF.foot}%` }}
       />
-      <p className="mt-6 text-center font-serif text-xl text-[#123D28] italic">
+      <p className="mt-1 text-center font-serif text-xl text-[#123D28] italic">
         The Everyday Five, our main pantry staples
       </p>
     </motion.div>

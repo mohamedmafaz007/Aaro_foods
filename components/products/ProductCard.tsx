@@ -1,11 +1,12 @@
 "use client";
 
-import { forwardRef } from "react";
+import { forwardRef, RefObject, useRef } from "react";
 import Image from "next/image";
 import { Eye, MessageSquare } from "lucide-react";
 import { motion } from "motion/react";
 import { PouchSheen } from "@/components/ui/PouchSheen";
 import { Product } from "@/data/products";
+import { DropScene, usePackDrop } from "@/hooks/usePackDrop";
 import { PACK_QUALITY } from "@/lib/pictures";
 import { ProductLink } from "./ProductLink";
 
@@ -13,6 +14,8 @@ interface ProductCardProps {
   product: Product;
   /** Position in the grid, used to stagger a row as it arrives. */
   index: number;
+  /** Where the packs fall from. */
+  scene: RefObject<DropScene>;
   className?: string;
   onEnquireProduct: (productName: string) => void;
 }
@@ -20,8 +23,10 @@ interface ProductCardProps {
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
-  function ProductCard({ product, index, className = "", onEnquireProduct }, ref) {
-    const delay = (index % 4) * 0.07;
+  function ProductCard({ product, index, scene, className = "", onEnquireProduct }, ref) {
+    const delay = (index % 4) * 0.05;
+    const cardRef = useRef<HTMLElement>(null);
+    usePackDrop(cardRef, product, index, scene);
     return (
       <motion.div
         ref={ref}
@@ -31,21 +36,22 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
         className={`h-full ${className}`}
       >
         <motion.article
+          ref={cardRef}
           initial="hidden"
           whileInView="shown"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.05 }}
           variants={{
             hidden: { opacity: 0, y: 44 },
-            shown: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE, delay } },
+            shown: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE, delay } },
           }}
-          className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-[#FFFCF4] ring-1 ring-[#123D28]/10 transition-shadow duration-500 hover:shadow-[0_26px_54px_rgba(18,61,40,0.13)] hover:ring-[#D6A342]/70 sm:rounded-[26px]"
+          className="group flex h-full flex-col rounded-[22px] bg-[#FFFCF4] ring-1 ring-[#123D28]/10 transition-shadow duration-500 hover:shadow-[0_26px_54px_rgba(18,61,40,0.13)] hover:ring-[#D6A342]/70 sm:rounded-[26px]"
         >
           <ProductLink
             product={product}
             tabIndex={-1}
             aria-label={`Open ${product.name}`}
             style={{ backgroundColor: product.tintBg }}
-            className="relative flex w-full cursor-pointer flex-col items-center overflow-hidden px-3 pt-3 pb-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#123D28] sm:px-6 sm:pt-5 sm:pb-6"
+            className="relative flex w-full cursor-pointer flex-col items-center rounded-t-[22px] px-3 pt-3 pb-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#123D28] sm:rounded-t-[26px] sm:px-6 sm:pt-5 sm:pb-6"
           >
             <span className="flex w-full items-center justify-between gap-1.5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1 text-[13px] font-semibold text-[#123D28]">
@@ -64,24 +70,18 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
               )}
             </span>
 
-            <span className="relative my-2 block h-32 w-32 sm:my-3 sm:h-52 sm:w-52 lg:h-56 lg:w-56">
+            <span data-pack-slot className="relative my-2 block h-32 w-32 sm:my-3 sm:h-52 sm:w-52 lg:h-56 lg:w-56">
               <span
                 aria-hidden="true"
                 style={{ backgroundColor: product.accentHex }}
                 className="absolute inset-3 rounded-full opacity-[0.12] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.22]"
               />
-              {/* Pack drops onto the shelf and settles */}
-              <motion.span
-                variants={{
-                  hidden: { y: -46, rotate: index % 2 ? 9 : -9 },
-                  shown: {
-                    y: 0,
-                    rotate: 0,
-                    transition: { type: "spring", stiffness: 110, damping: 13, delay: delay + 0.12 },
-                  },
-                }}
-                className="block h-full w-full"
-              >
+              <span
+                data-pack-shadow
+                aria-hidden="true"
+                className="pouch-drop-shadow absolute inset-0"
+              />
+              <span data-pack-drop className="relative block h-full w-full origin-bottom">
                 <span className="relative block h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.06]">
                   <Image
                     src={product.image}
@@ -89,11 +89,17 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
                     alt={`${product.name}, ${product.netWeight}`}
                     width={320}
                     height={320}
-                    className="pouch-drop-shadow relative z-10 h-full w-full object-contain"
+                    className="relative z-10 h-full w-full object-contain"
                   />
                   <PouchSheen src={product.image} size={320} />
                 </span>
-              </motion.span>
+              </span>
+              {/* Contained, so that raising dust never re-measures the grid */}
+              <span
+                data-pack-dust
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-20 contain-layout contain-size"
+              />
             </span>
           </ProductLink>
 
