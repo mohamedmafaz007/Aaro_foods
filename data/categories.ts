@@ -17,7 +17,7 @@ export const CATEGORIES: CategoryCardItem[] = [
     eyebrow: "Daily & Heirloom Rice",
     description:
       "From silky white rice flour for idiyappam and crisp dosas to nine aromatic regional varieties.",
-    image: "/images/products/rice-flour.png",
+    image: "/images/packs/rice-flour.webp",
     accentColor: "#186F24",
     count: getProductsByCategory("rice-flour").length,
   },
@@ -27,7 +27,7 @@ export const CATEGORIES: CategoryCardItem[] = [
     eyebrow: "Heirloom Cultivars",
     description:
       "Red, Black, Brown, Seeraga Samba, Mappillai Samba, Karunguruvai, Kattuyanam, Poongar, and Thooyamalli.",
-    image: "/images/products/red-rice-flour.png",
+    image: "/images/packs/red-rice-flour.webp",
     accentColor: "#8B1E28",
     count: getProductsByCategory("traditional-rice").length,
   },
@@ -37,7 +37,7 @@ export const CATEGORIES: CategoryCardItem[] = [
     eyebrow: "Ancient Pantry Grains",
     description:
       "Ten versatile millet flours including Foxtail, Little, Kodo, Barnyard, Proso, Browntop, Jowar, Bajra & Ragi.",
-    image: "/images/products/foxtail-millet-flour.png",
+    image: "/images/packs/foxtail-millet-flour.webp",
     accentColor: "#8B8025",
     count: getProductsByCategory("millet-flours").length,
   },
@@ -47,7 +47,7 @@ export const CATEGORIES: CategoryCardItem[] = [
     eyebrow: "Signature Five",
     description:
       "Our five foundational kitchen staples: Rice Flour, Ragi Flour, Oats, High Protein Atta & Besan Flour.",
-    image: "/images/products/ragi-flour.png",
+    image: "/images/packs/ragi-flour.webp",
     accentColor: "#397A3D",
     count: getProductsByCategory("everyday-essentials").length,
   },
@@ -57,7 +57,7 @@ export const CATEGORIES: CategoryCardItem[] = [
     eyebrow: "Daily Flatbreads",
     description:
       "Hearty High Protein Atta and balanced Multigrain Atta made for soft everyday phulkas and parathas.",
-    image: "/images/products/high-protein-atta.png",
+    image: "/images/packs/high-protein-atta.webp",
     accentColor: "#1250A1",
     count: getProductsByCategory("atta-multigrain").length,
   },
@@ -67,7 +67,7 @@ export const CATEGORIES: CategoryCardItem[] = [
     eyebrow: "Curated Variety",
     description:
       "Golden rolled oats, besan flour, heritage Samba varieties, and multigrain pantry favourites.",
-    image: "/images/products/oats.png",
+    image: "/images/packs/oats.webp",
     accentColor: "#D69823",
     count: getProductsByCategory("speciality-products").length,
   },

@@ -6,6 +6,7 @@ import { ArrowRight, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { ProductLink } from "@/components/products/ProductLink";
 import { PRODUCTS } from "@/data/products";
+import { PACK_QUALITY } from "@/lib/pictures";
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -139,6 +140,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         >
                           <Image
                             src={product.image}
+                            quality={PACK_QUALITY}
                             alt={product.name}
                             width={120}
                             height={120}

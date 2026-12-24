@@ -14,6 +14,7 @@ import { backdrop } from "@/lib/backdrop";
 import { gsap, prefersReducedMotion, STAGE_QUERY } from "@/lib/gsap";
 import { clamp01, lerp, smoothstep, wrapCentered } from "@/lib/math";
 import { packPlace, PICTURE_PER_PACK, TABLE } from "@/lib/table";
+import { PACK_QUALITY } from "@/lib/pictures";
 import { HERO_SCENE, HeroStage, RingState } from "./HeroStage";
 
 interface HeroSectionProps {
@@ -317,6 +318,7 @@ export function HeroSection({ introReady }: HeroSectionProps) {
                 >
                   <Image
                     src={staple.image}
+                    quality={PACK_QUALITY}
                     alt={`${staple.name} pack`}
                     width={640}
                     height={674}

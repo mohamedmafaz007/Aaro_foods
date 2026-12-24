@@ -18,6 +18,7 @@ import { whatsappHref } from "@/lib/contact";
 import { grainOf, mix, productTheme } from "@/lib/looks";
 import { clamp01, lerp } from "@/lib/math";
 import { visit } from "@/lib/visit";
+import { PACK_QUALITY } from "@/lib/pictures";
 import { PowderStage } from "./PowderStage";
 import { isPlainClick, ProductLink } from "./ProductLink";
 
@@ -259,9 +260,10 @@ function Shelf({ product }: { product: Product }) {
                   <span className="relative mx-auto block aspect-square w-[84%] origin-bottom transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.05]">
                     <Image
                       src={item.image}
+                      quality={PACK_QUALITY}
                       alt=""
                       fill
-                      sizes="(min-width: 1024px) 240px, 40vw"
+                      sizes="(min-width: 1024px) 300px, 52vw"
                       className="object-contain object-bottom"
                     />
                     <PouchSheen src={item.image} size={384} />
@@ -319,6 +321,7 @@ function NextProduct({ product }: { product: Product }) {
           <span ref={packRef} className="block will-change-transform">
             <Image
               src={next.image}
+              quality={PACK_QUALITY}
               alt=""
               width={384}
               height={384}

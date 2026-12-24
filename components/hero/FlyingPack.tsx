@@ -5,6 +5,7 @@ import Image from "next/image";
 import { PINNED_STORY_STAGES } from "@/data/brand";
 import { gsap, registerGsapPlugins, ScrollTrigger, STAGE_QUERY } from "@/lib/gsap";
 import { lerp, smoothstep } from "@/lib/math";
+import { PACK_QUALITY } from "@/lib/pictures";
 
 /**
  * Carries the front hero pack down into the story section.
@@ -110,6 +111,7 @@ export function FlyingPack({ scope }: { scope: RefObject<HTMLDivElement | null> 
     >
       <Image
         src={productImage}
+        quality={PACK_QUALITY}
         alt=""
         width={640}
         height={674}

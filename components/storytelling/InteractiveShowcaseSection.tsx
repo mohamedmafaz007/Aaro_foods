@@ -15,6 +15,7 @@ import { PRODUCTS } from "@/data/products";
 import { usePointerTilt } from "@/hooks/usePointerTilt";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { smoothstep } from "@/lib/math";
+import { PACK_QUALITY } from "@/lib/pictures";
 
 const packVariants = {
   enter: (dir: number) => ({ opacity: 0, x: dir * 130, rotateY: dir * 65, scale: 0.86 }),
@@ -191,6 +192,7 @@ export function InteractiveShowcaseSection() {
                   >
                     <Image
                       src={current.product.image}
+                      quality={PACK_QUALITY}
                       alt={`${current.product.name} pack, ${current.product.netWeight}`}
                       width={640}
                       height={674}

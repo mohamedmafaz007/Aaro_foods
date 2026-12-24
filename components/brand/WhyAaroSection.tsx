@@ -10,6 +10,7 @@ import { PRODUCTS, Product } from "@/data/products";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { smoothstep } from "@/lib/math";
+import { PACK_QUALITY } from "@/lib/pictures";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -158,6 +159,7 @@ function ShelfTile() {
             <Image
               key={product.id}
               src={product.image}
+              quality={PACK_QUALITY}
               alt=""
               width={200}
               height={200}
@@ -217,6 +219,7 @@ function FanTile({
             >
               <Image
                 src={pack.image}
+                quality={PACK_QUALITY}
                 alt=""
                 width={288}
                 height={288}
@@ -250,6 +253,7 @@ function LabelTile() {
           />
           <Image
             src={LABEL_PACK.image}
+            quality={PACK_QUALITY}
             alt={`Front of the ${LABEL_PACK.name} pack`}
             width={640}
             height={674}

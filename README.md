@@ -38,6 +38,7 @@ Each push to `main` then updates the live site.
 | Categories | `data/categories.ts` |
 | Menu, privacy and terms text | `data/navigation.ts` |
 | Pictures | `public/images` |
+| The ear of wheat that scrolls the page | `components/navigation/WheatScrollbar.tsx` |
 | How much flour or grain falls, sun, wind and light in the live scenes | `components/hero`, `components/contact` |
 
 When you replace a picture, give it a new file name and update the name in the code. Resized pictures are kept for 31 days, so the same name would go on showing the old one.
@@ -45,3 +46,7 @@ When you replace a picture, give it a new file name and update the name in the c
 ## Where the scene pictures come from
 
 The wheat field, the table and the shop counter in `public/images/scenes` were made for this site in Blender. They use wood and sky photographs from [Poly Haven](https://polyhaven.com), which are free for any use (CC0). `lib/table.ts` holds the camera of the hero picture, so packs added on the page stand exactly on the board.
+
+## Where the pack pictures come from
+
+`public/images/packs` and `public/images/family` are restored from the two WhatsApp photos of the packs. The 19 small packs were only 210 dots wide there, so their names were set again in Newsreader (an open font), and the logo, badges and bowl were taken from the five larger packs. If you have the printer's own artwork, export each pack about 1200 dots wide on a transparent background and use that instead.

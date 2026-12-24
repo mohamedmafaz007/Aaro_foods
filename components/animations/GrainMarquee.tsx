@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { PRODUCTS, Product } from "@/data/products";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { PACK_QUALITY } from "@/lib/pictures";
 
 const ROWS: Product[][] = [
   PRODUCTS.filter((p) => p.collection === "Traditional Rice Flours"),
@@ -79,6 +80,7 @@ export function GrainMarquee() {
               </span>
               <Image
                 src={product.image}
+                quality={PACK_QUALITY}
                 alt=""
                 width={160}
                 height={160}

@@ -42,7 +42,7 @@ export function scrollToTarget(
   }
 
   if (typeof target === "number") {
-    window.scrollTo({ top: target, behavior: "smooth" });
+    window.scrollTo({ top: target, behavior: immediate ? "auto" : "smooth" });
     return;
   }
 

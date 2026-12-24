@@ -13,6 +13,7 @@ import { scrollToTarget } from "@/hooks/useSmoothScroll";
 import { backdrop } from "@/lib/backdrop";
 import { gsap, prefersReducedMotion, STAGE_QUERY } from "@/lib/gsap";
 import { clamp01, lerp } from "@/lib/math";
+import { PACK_QUALITY } from "@/lib/pictures";
 import { COUNTER_PHOTO, Daylight, KitchenLight } from "./KitchenLight";
 
 const LEAD =
@@ -211,6 +212,7 @@ export function BrandStorySection() {
                     >
                       <Image
                         src={pack.image}
+                        quality={PACK_QUALITY}
                         alt=""
                         fill
                         sizes="256px"

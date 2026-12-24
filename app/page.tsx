@@ -2,7 +2,6 @@
 
 import { useCallback, useRef, useState } from "react";
 import { GrainMarquee } from "@/components/animations/GrainMarquee";
-import { ScrollProgressRail } from "@/components/animations/ScrollProgressRail";
 import { SplashCurtain } from "@/components/animations/SplashCurtain";
 import { BrandStorySection } from "@/components/brand/BrandStorySection";
 import { ProductGallerySection } from "@/components/brand/ProductGallerySection";
@@ -59,8 +58,6 @@ export default function HomePage() {
         )
       }
     >
-      <ScrollProgressRail />
-
       {/* The first hero pack flies from one scene into the other */}
       <div ref={openingRef} className="relative">
         <HeroSection introReady={introReady} />

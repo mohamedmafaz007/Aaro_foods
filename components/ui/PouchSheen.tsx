@@ -1,8 +1,9 @@
 import { getImageProps } from "next/image";
+import { PACK_QUALITY } from "@/lib/pictures";
 
 /** Gloss sweep clipped to the pack's own silhouette. Plays on `.group` hover. */
 export function PouchSheen({ src, size }: { src: string; size: number }) {
-  const { props } = getImageProps({ src, alt: "", width: size, height: size });
+  const { props } = getImageProps({ src, alt: "", width: size, height: size, quality: PACK_QUALITY });
   const mask = `url("${props.src}") center / contain no-repeat`;
   return (
     <span

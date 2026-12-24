@@ -9,16 +9,17 @@ import { ProductLink } from "@/components/products/ProductLink";
 import { PRODUCTS, Product } from "@/data/products";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { STAGE_QUERY } from "@/lib/gsap";
+import { PACK_QUALITY } from "@/lib/pictures";
 
 const CAMPAIGNS = [
   {
-    src: "/images/collections/main-collection.jpg",
+    src: "/images/family/everyday-five.webp",
     alt: "Rice Flour, Ragi Flour, Oats, High Protein Atta and Besan Flour packs together",
     title: "The Signature Five",
     note: "Five main pantry staples, 1 kg each",
   },
   {
-    src: "/images/collections/specialty-collection.jpg",
+    src: "/images/family/traditional-and-millets.webp",
     alt: "Traditional rice and millet flour packs together",
     title: "Heirloom & Millet Series",
     note: "19 traditional rice and millet packs",
@@ -140,6 +141,7 @@ export function ProductGallerySection() {
                   <Image
                     src={campaign.src}
                     alt={campaign.alt}
+                    quality={PACK_QUALITY}
                     width={1254}
                     height={836}
                     className="h-full w-full object-cover stage:scale-[1.05]"
@@ -171,6 +173,7 @@ export function ProductGallerySection() {
                 <span data-drift="16" className="block h-full w-full">
                   <Image
                     src={item.image}
+                    quality={PACK_QUALITY}
                     alt={`${item.name} pack`}
                     width={560}
                     height={560}

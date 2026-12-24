@@ -16,6 +16,7 @@ import {
 import { scrollToTarget } from "@/hooks/useSmoothScroll";
 import { useSite } from "@/components/layout/SiteShell";
 import { setCategory, useCategory } from "@/hooks/useCategory";
+import { PACK_QUALITY } from "@/lib/pictures";
 import { ProductCard } from "./ProductCard";
 import { ProductLink } from "./ProductLink";
 
@@ -255,6 +256,7 @@ function StapleShelf() {
             >
               <Image
                 src={staple.image}
+                quality={PACK_QUALITY}
                 alt=""
                 width={400}
                 height={437}

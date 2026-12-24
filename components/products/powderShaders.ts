@@ -48,16 +48,39 @@ float shedLine(float u) {
   float streams = noise(vec2(u * 9.0, 3.0)) * 0.6 + noise(vec2(u * 31.0, 8.0)) * 0.4;
   return s * s * 0.35 + s * 1.05 - 0.34 * streams * (1.0 - s * 0.4) - 0.02;
 }
+/* How much of the heap has landed, from 0 to 1. */
+float settle() {
+  return ramp(${(FALL + 0.1).toFixed(2)}, ${FILL_END.toFixed(2)}) * 0.62 + ramp(${SHED.toFixed(2)}, ${(SHED_END + 0.3).toFixed(2)}) * 0.38;
+}
 /* Height in pixels of the heap that stays on the floor. */
 float heap(float x) {
-  float grow = ramp(${(FALL + 0.1).toFixed(2)}, ${FILL_END.toFixed(2)}) * 0.62 + ramp(${SHED.toFixed(2)}, ${(SHED_END + 0.3).toFixed(2)}) * 0.38;
   float d = abs(x - middle()) / uPack[0].z;
   float h = (exp(-pow(d / 0.6, 2.2)) * 0.3 + 0.02 * noise(vec2(x * 0.02, 1.0)) * exp(-d)) * smoothstep(uReach, uReach * 0.55, d);
-  return uPack[0].w * h * sqrt(grow);
+  return uPack[0].w * h * sqrt(settle());
+}`;
+
+/**
+ * public/images/scenes/flour-heap.webp: the heap above, the drift before the pack below.
+ * 1000 of its original dots are as wide as the pack; it was 2000 by 620 of them.
+ */
+const HEAP_PICTURE = `
+uniform sampler2D uHeap;
+const float HEAP_GROUND = 0.308;
+const float HEAP_END = 0.6935;
+const float DRIFT_GROUND = 0.438;
+/* The picture at x on the page and \`down\` pack widths below the picture's upper edge.
+   Towards both ends it thins out to nothing around the line \`rest\`. */
+vec4 heapPicture(float x, float down, float rest, float from, float to) {
+  float u = (x - middle()) / uPack[0].z / (uReach > 0.89 ? 2.0 : 2.0 * uReach) + 0.5;
+  float end = min(u, 1.0 - u);
+  float v = (rest + (down - rest) / max(0.02, sqrt(smoothstep(0.02, 0.3, end)))) / 0.62;
+  if (end <= 0.02 || v <= from + 0.002 || v >= to - 0.002) return vec4(0.0);
+  return texture2D(uHeap, vec2(u, v)) * smoothstep(0.024, 0.04, end);
 }`;
 
 /** Sunlight on the wall, the stream of flour, and the heap behind the pack. */
 export const BACK_FRAGMENT = `${SCENE}
+${HEAP_PICTURE}
 ${SUNLIGHT}
 ${WINDOW_PANES}
 uniform vec3 uGlow;
@@ -100,16 +123,13 @@ void main() {
     color = color * (1.0 - a) + vec4(uFlour * (1.02 - 0.2 * dx), 1.0) * a;
   }
 
-  /* The heap: a soft cone, lit from the upper left. */
-  float h = heap(p.x);
-  float up = ground() + uPack[0].w * 0.02 - p.y;
-  float inside = smoothstep(-0.6, 0.9, h - up) * smoothstep(-0.2, 1.0, up + uPack[0].w * 0.012 * noise(p * 0.09));
-  if (inside > 0.0 && h > 1.0) {
-    float slope = (heap(p.x + 3.0) - heap(p.x - 3.0)) / 6.0;
-    float lump = noise(p * vec2(0.05, 0.08)) - noise((p + vec2(4.0, 5.0)) * vec2(0.05, 0.08));
-    float fine = noise(p * 0.45) - noise((p + 1.4) * 0.45);
-    float shade = 0.84 + 0.34 * slope + 0.5 * lump + 0.16 * fine - 0.2 * smoothstep(0.35, 0.0, up / h);
-    color = color * (1.0 - inside) + vec4(uFlour * clamp(shade, 0.4, 1.12), 1.0) * inside;
+  /* The heap behind the pack, rising as the flour lands. */
+  float grow = sqrt(settle());
+  if (grow > 0.05) {
+    float up = (ground() - p.y) / uPack[0].z / grow;
+    vec4 flour = heapPicture(p.x, HEAP_GROUND - up, 0.35, 0.0, HEAP_END);
+    flour.rgb = min(flour.rgb * uFlour * (1.1 + 0.14 * sun), vec3(flour.a));
+    color = color * (1.0 - flour.a) + flour;
   }
   gl_FragColor = color;
 }`;
@@ -157,9 +177,9 @@ void main() {
   vec3 flour = uFlour * clamp(shade, 0.42, 1.14);
 
   /* The printed pouch, in the same light, with a gloss that follows the pointer. */
-  vec3 pouch = print.rgb * (0.8 + 0.3 * sun);
+  vec3 pouch = print.rgb * (0.86 + 0.16 * sun);
   float g = vUv.x * 0.9 + vUv.y * 0.35 - uGloss.x;
-  pouch += print.a * vec3(1.0, 0.96, 0.86) * (0.13 * exp(-g * g * 60.0) + 0.05 * exp(-pow(g - 0.22, 2.0) * 300.0)) * uGloss.y;
+  pouch += print.a * vec3(1.0, 0.96, 0.86) * (0.085 * exp(-g * g * 60.0) + 0.04 * exp(-pow(g - 0.22, 2.0) * 300.0)) * uGloss.y;
   /* A last film of powder, blown away. */
   float film = (1.0 - ramp(${SHED_END.toFixed(2)}, ${DONE.toFixed(2)})) * (0.12 + 0.3 * exp(-max(0.0, gone) * 9.0)) * noise(px * 0.3);
   pouch = mix(pouch, uFlour * print.a, film);
@@ -171,25 +191,25 @@ void main() {
 
 /** A low drift of flour across the foot of the pack, so it stands in the heap, not before it. */
 export const FRONT_FRAGMENT = `${SCENE}
+${HEAP_PICTURE}
 void main() {
   vec2 p = vec2(gl_FragCoord.x, 0.0) / uDpr;
   p.y = uRes.y - gl_FragCoord.y / uDpr;
-  float d = (p.x - middle()) / uPack[0].z;
   float grow = ramp(${SHED.toFixed(2)}, ${(SHED_END + 0.2).toFixed(2)});
-  float base = ground() + uPack[0].w * 0.05;
-  float up = base - p.y;
-  float h = uPack[0].w * grow * exp(-pow(abs(d) / 0.72, 3.2)) * smoothstep(uReach, uReach * 0.7, abs(d)) *
-    (0.036 + 0.062 * smoothstep(0.3, 0.54, abs(d)) + 0.018 * (noise(vec2(p.x * 0.03, 4.0)) - 0.5));
-  float a = smoothstep(-0.5, 1.2, h - up) * smoothstep(-0.5, 0.5, (up / (uPack[0].w * 0.05)) + 0.5 * (noise(p * vec2(0.08, 0.14)) - 0.35) + 0.6 * exp(-d * d * 5.0) - 0.1);
-  if (a <= 0.0 || h < 0.5) discard;
-  float lump = noise(p * vec2(0.05, 0.09)) - noise((p + vec2(4.0, 5.0)) * vec2(0.05, 0.09));
-  float fine = noise(p * 0.45) - noise((p + 1.4) * 0.45);
-  float shade = 0.92 - 0.16 * d + 0.5 * lump + 0.18 * fine - 0.22 * smoothstep(0.5, 0.0, up / max(h, 1.0));
-  gl_FragColor = vec4(uFlour * clamp(shade, 0.4, 1.12) * a, a);
+  if (grow < 0.04) discard;
+  float up = (ground() - p.y) / uPack[0].z / grow;
+  vec4 flour = heapPicture(p.x, DRIFT_GROUND - up, 0.52, HEAP_END, 1.0);
+  float shadow = heapPicture(p.x - 0.008 * uPack[0].z, DRIFT_GROUND - up - 0.014, 0.52, HEAP_END, 1.0).a * 0.34;
+  flour.rgb = min(flour.rgb * uFlour * 1.17, vec3(flour.a));
+  gl_FragColor = flour + vec4(0.0, 0.0, 0.0, shadow * (1.0 - flour.a));
 }`;
 
-/** Loose powder. aTarget.x picks the part each speck plays. */
+/**
+ * Loose powder. aTarget.x picks the part each speck plays. Drawn once with uShadow at 1 for
+ * the shadows of the whole grains, then with 0 for the specks themselves.
+ */
 export const SPECK_VERTEX = `${SCENE}
+uniform float uShadow;
 attribute vec2 aTarget;
 attribute vec3 aColor;
 attribute vec4 aRand;
@@ -202,6 +222,7 @@ void main() {
   vec2 pos = vec2(-99.0);
   float a = 0.0;
   float size = 1.6 + 2.2 * aRand.w * aRand.w;
+  float rot = aRand.y * 6.2831 + uTime * 5.0 * (aRand.w - 0.5);
   vec3 color = uFlour * (0.86 + 0.2 * aRand.z);
   if (aTarget.x < 0.45) {
     /* Around the stream, on its way down. */
@@ -229,7 +250,12 @@ void main() {
     pos = vec2(x, rest - 0.5 * fall * before * (before + 0.4) - abs(sin(after * 14.0)) * exp(-after * 7.0) * 16.0);
     a = pos.y > -20.0 ? 1.0 : 0.0;
     size = max(7.0, k.w * 0.024) * (0.75 + 0.5 * near + 0.2 * aRand.z);
-    color = aColor * (0.72 + 0.2 * aRand.w);
+    color = aColor * (0.8 + 0.24 * aRand.w) * (1.0 - uShadow);
+    /* They come to rest on their side. */
+    rot = 1.5708 + (aRand.y - 0.5) * 1.1 + before * 9.0 * (aRand.z - 0.5);
+    float high = max(0.0, rest - pos.y);
+    pos += uShadow * vec2(0.12 * size + high * 0.1, 0.17 * size + high);
+    a *= 1.0 - uShadow * (0.58 + min(0.42, high / k.w));
   } else {
     /* Motes that keep turning in the sunlight afterwards. */
     float t = uTime * (0.02 + 0.03 * aRand.z) + aRand.y;
@@ -238,9 +264,9 @@ void main() {
     size = 1.5 + 1.6 * aRand.w;
     color = vec3(1.0, 0.94, 0.8);
   }
+  if (uShadow > 0.5 && (aTarget.x < 0.95 || aTarget.x >= 0.98)) a = 0.0;
   gl_PointSize = size * uDpr;
-  gl_Position = vec4(pos.x / uRes.x * 2.0 - 1.0, 1.0 - pos.y / uRes.y * 2.0, 0.0, 1.0);
-  float rot = aRand.y * 6.2831 + (aTarget.x < 0.95 ? uTime * 5.0 * (aRand.w - 0.5) : 0.0);
+  gl_Position = a > 0.0 ? vec4(pos.x / uRes.x * 2.0 - 1.0, 1.0 - pos.y / uRes.y * 2.0, 0.0, 1.0) : vec4(2.0, 2.0, 0.0, 1.0);
   vRot = vec2(cos(rot), sin(rot));
   vColor = vec4(color, a);
   vGlow = 0.0;

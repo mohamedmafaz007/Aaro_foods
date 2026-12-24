@@ -19,6 +19,7 @@ import {
   TEL_HREF,
   whatsappHref,
 } from "@/lib/contact";
+import { PACK_QUALITY } from "@/lib/pictures";
 import { GrainSpill, GrainSpillHandle } from "./GrainSpill";
 import { OrderPhone } from "./OrderPhone";
 import { EMPTY_SLIP, OrderSlip } from "./OrderSlip";
@@ -160,8 +161,8 @@ export function FinalCtaAndContactSection() {
             <Image
               src="/images/scenes/counter-bunch.webp"
               alt=""
-              width={1180}
-              height={511}
+              width={1600}
+              height={693}
               unoptimized
               className="absolute top-6 -right-28 w-[25rem] max-w-none rotate-[-24deg] lg:hidden"
             />
@@ -182,6 +183,7 @@ export function FinalCtaAndContactSection() {
                     >
                       <Image
                         src={product.image}
+                        quality={PACK_QUALITY}
                         alt=""
                         width={400}
                         height={421}
@@ -264,8 +266,8 @@ function Counter() {
             key={flip}
             src="/images/scenes/counter.webp"
             alt=""
-            width={2000}
-            height={1422}
+            width={2800}
+            height={1990}
             unoptimized
             className={`-mb-px h-1/2 w-full object-cover ${flip}`}
           />
@@ -276,24 +278,24 @@ function Counter() {
       <Image
         src="/images/scenes/counter-bunch.webp"
         alt=""
-        width={1180}
-        height={511}
+        width={1600}
+        height={693}
         unoptimized
         className="absolute top-[23rem] left-[calc(50vw-61rem)] w-[40rem] max-w-none rotate-[-84deg] max-lg:hidden"
       />
       <Image
         src="/images/scenes/counter-flour.webp"
         alt=""
-        width={840}
-        height={720}
+        width={1200}
+        height={1029}
         unoptimized
         className="absolute bottom-[14rem] -left-52 w-[30rem] max-w-none max-lg:hidden"
       />
       <Image
         src="/images/scenes/counter-bowl.webp"
         alt=""
-        width={720}
-        height={720}
+        width={1000}
+        height={1000}
         unoptimized
         className="absolute -right-32 bottom-[12rem] w-[25rem] max-w-none max-lg:hidden"
       />

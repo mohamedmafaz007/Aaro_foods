@@ -4,6 +4,7 @@ import { memo, useRef } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
 import { CollectionGroup, PRODUCTS, Product } from "@/data/products";
+import { PACK_QUALITY } from "@/lib/pictures";
 
 /** How many of each pack are wanted, by product id. */
 export type Order = Record<string, number>;
@@ -88,6 +89,7 @@ export const PackRail = memo(function PackRail({
               >
                 <Image
                   src={product.image}
+                  quality={PACK_QUALITY}
                   alt=""
                   width={160}
                   height={170}

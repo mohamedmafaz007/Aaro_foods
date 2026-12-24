@@ -11,6 +11,7 @@ import { setCategory } from "@/hooks/useCategory";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { scrollToTarget } from "@/hooks/useSmoothScroll";
 import { smoothstep } from "@/lib/math";
+import { PACK_QUALITY } from "@/lib/pictures";
 
 export function CategoryDiscoverySection() {
   const handleChoose = (category: CategorySlug) => {
@@ -149,6 +150,7 @@ function CategoryCard({
                   <Image
                     key={pack.id}
                     src={pack.image}
+                    quality={PACK_QUALITY}
                     alt=""
                     width={400}
                     height={400}
@@ -161,6 +163,7 @@ function CategoryCard({
                 ))}
                 <Image
                   src={category.image}
+                  quality={PACK_QUALITY}
                   alt={`${category.name} pack`}
                   width={520}
                   height={520}

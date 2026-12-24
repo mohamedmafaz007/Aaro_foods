@@ -34,7 +34,7 @@ export function FloatingActions() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.9 }}
           transition={{ duration: 0.25 }}
-          className="fixed right-4 bottom-4 z-40 flex flex-col items-center gap-2.5 sm:right-6 sm:bottom-6"
+          className="beside-wheat fixed right-4 bottom-4 z-40 flex flex-col items-center gap-2.5 sm:right-6 sm:bottom-6"
         >
           <button
             type="button"

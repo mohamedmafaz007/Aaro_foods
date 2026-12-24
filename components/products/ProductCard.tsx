@@ -6,6 +6,7 @@ import { Eye, MessageSquare } from "lucide-react";
 import { motion } from "motion/react";
 import { PouchSheen } from "@/components/ui/PouchSheen";
 import { Product } from "@/data/products";
+import { PACK_QUALITY } from "@/lib/pictures";
 import { ProductLink } from "./ProductLink";
 
 interface ProductCardProps {
@@ -84,6 +85,7 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
                 <span className="relative block h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.06]">
                   <Image
                     src={product.image}
+                    quality={PACK_QUALITY}
                     alt={`${product.name}, ${product.netWeight}`}
                     width={320}
                     height={320}

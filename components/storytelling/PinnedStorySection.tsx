@@ -10,6 +10,7 @@ import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { scrollToTarget } from "@/hooks/useSmoothScroll";
 import { STAGE_QUERY } from "@/lib/gsap";
 import { clamp01, smoothstep } from "@/lib/math";
+import { PACK_QUALITY } from "@/lib/pictures";
 import { WheatLaurel, WheatLaurelHandle } from "./WheatLaurel";
 
 const COUNT = PINNED_STORY_STAGES.length;
@@ -99,6 +100,7 @@ export function PinnedStorySection() {
             <span className="relative hidden h-[4.5rem] w-[4.5rem] shrink-0 xl:block overflow-hidden rounded-2xl">
               <Image
                 src={stage.productImage}
+                quality={PACK_QUALITY}
                 alt=""
                 fill
                 sizes="640px"
@@ -179,6 +181,7 @@ export function PinnedStorySection() {
                   >
                     <Image
                       src={stage.productImage}
+                      quality={PACK_QUALITY}
                       alt={`${stage.productName} pack`}
                       width={640}
                       height={674}
@@ -221,6 +224,7 @@ export function PinnedStorySection() {
                   />
                   <Image
                     src={stage.productImage}
+                    quality={PACK_QUALITY}
                     alt={`${stage.productName} pack`}
                     width={420}
                     height={442}

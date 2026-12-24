@@ -50,6 +50,30 @@
   --text-muted: #4E5B50;
 }
 
+/*
+ * With a mouse, an ear of wheat takes the place of the browser's scrollbar
+ * (components/navigation/WheatScrollbar.tsx). Touch screens, small windows, high contrast
+ * and pages without scripts keep the browser's own.
+ */
+.wheat-scroll {
+  display: none;
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (scripting: enabled) and (forced-colors: none) {
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  .wheat-scroll {
+    display: block;
+  }
+  /* The round buttons make room for it. */
+  .beside-wheat {
+    right: 3rem;
+  }
+}
+
 html {
   scroll-behavior: auto;
   overflow-x: clip;

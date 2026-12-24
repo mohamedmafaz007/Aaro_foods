@@ -8,6 +8,7 @@ import { FooterSection } from "@/components/footer/FooterSection";
 import { LegalModal } from "@/components/footer/LegalModal";
 import { Navbar } from "@/components/navigation/Navbar";
 import { SearchModal } from "@/components/navigation/SearchModal";
+import { WheatScrollbar } from "@/components/navigation/WheatScrollbar";
 import { FloatingActions } from "@/components/ui/FloatingActions";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
@@ -82,6 +83,7 @@ export function SiteShell({
         <FooterSection onOpenLegal={setLegalDoc} onReplayOpening={onReplayOpening} />
 
         <FloatingActions />
+        <WheatScrollbar />
 
         <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
         <EnquiryModal
