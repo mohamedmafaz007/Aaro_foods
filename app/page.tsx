@@ -76,7 +76,10 @@ export default function HomePage() {
       <WhyAaroSection />
       <ProductGallerySection />
       <SunriseSection />
-      <FinalCtaAndContactSection />
+      {/* The counter slides over the field while the sun is still up */}
+      <div className="relative z-10 overflow-clip stage:-mt-[40svh] stage:rounded-t-[2.5rem] stage:shadow-[0_-24px_60px_rgba(20,12,2,0.45)]">
+        <FinalCtaAndContactSection />
+      </div>
     </SiteShell>
   );
 }

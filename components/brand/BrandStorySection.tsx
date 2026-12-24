@@ -81,14 +81,14 @@ export function BrandStorySection() {
   useScrollProgress(
     sectionRef,
     (p) => {
-      backdrop.hidden = p > 0 && p < 1;
+      backdrop.cover("story", p > 0 && p < 1);
       render(clamp01((p - REST) / (1 - REST * 2)) * (COUNT - 1));
     },
     { start: "top top", end: "bottom bottom", media: STAGE_QUERY }
   );
   useEffect(
     () => () => {
-      backdrop.hidden = false;
+      backdrop.cover("story", false);
     },
     []
   );

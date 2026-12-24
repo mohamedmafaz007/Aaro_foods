@@ -38,5 +38,10 @@ Each push to `main` then updates the live site.
 | Categories | `data/categories.ts` |
 | Menu, privacy and terms text | `data/navigation.ts` |
 | Pictures | `public/images` |
+| How much flour or grain falls, sun, wind and light in the live scenes | `components/hero`, `components/contact` |
 
 When you replace a picture, give it a new file name and update the name in the code. Resized pictures are kept for 31 days, so the same name would go on showing the old one.
+
+## Where the scene pictures come from
+
+The wheat field, the table and the shop counter in `public/images/scenes` were made for this site in Blender. They use wood and sky photographs from [Poly Haven](https://polyhaven.com), which are free for any use (CC0). `lib/table.ts` holds the camera of the hero picture, so packs added on the page stand exactly on the board.

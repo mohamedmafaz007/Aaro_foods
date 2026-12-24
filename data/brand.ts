@@ -40,7 +40,6 @@ export interface ShowcaseSpotlight {
 export const BRAND_INFO = {
   name: "Aaro Foods",
   tagline: "Healthy Food Healthy Today",
-  heroEyebrow: "Pure ingredients. Timeless tradition.",
   heroHeadlineTop: "Nature's Goodness.",
   heroHeadlineAccent: "Made for Your Everyday.",
   heroSubheadline:

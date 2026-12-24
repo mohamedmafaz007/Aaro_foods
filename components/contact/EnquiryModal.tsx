@@ -69,7 +69,6 @@ export function EnquiryModal({
 
             <EnquiryForm
               selectedProduct={selectedProduct}
-              variant="light"
               idPrefix="modal-enquiry"
             />
           </motion.div>

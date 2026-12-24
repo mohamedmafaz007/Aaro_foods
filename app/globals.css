@@ -124,15 +124,6 @@ html.lenis body {
   }
 }
 
-/* Sun disc behind the hero packs; --tone is written by the carousel */
-.hero-disc {
-  background: linear-gradient(
-    200deg,
-    #f8dc9c 5%,
-    color-mix(in oklab, var(--tone, #186f24) 34%, #f3cf86) 95%
-  );
-}
-
 .sun-rays {
   background: repeating-conic-gradient(
     rgba(228, 182, 90, 0.2) 0deg 6deg,
@@ -156,6 +147,56 @@ html.lenis body {
   .btn-fill:hover {
     background-size: 100% 100%;
     color: #073b27;
+  }
+}
+
+/* Enquiry counter: paper, tape, brown tags and lamp light */
+.order-slip {
+  background-image: url("/images/backgrounds/paper-grain.png");
+  /* A torn-off top edge, one bite every 16px */
+  mask:
+    radial-gradient(circle at 8px 0, transparent 4.6px, #000 5.2px) 0 0 / 16px 14px repeat-x,
+    linear-gradient(#000 0 0) 0 13px / 100% 100% no-repeat;
+}
+
+.paper-tape {
+  width: 6.2rem;
+  height: 1.7rem;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.25), transparent 12% 88%, rgba(255, 255, 255, 0.2)),
+    rgba(226, 202, 148, 0.86);
+  box-shadow: 0 2px 5px rgba(2, 14, 8, 0.28);
+}
+
+.chat-paper {
+  background: url("/images/scenes/chat-paper.webp") 0 0 / 300px;
+}
+
+.kraft-tag {
+  background:
+    radial-gradient(circle at 50% 1.05rem, #0c2a1b 0.27rem, #8a6a38 0.31rem 0.5rem, transparent 0.54rem),
+    url("/images/backgrounds/paper-grain.png"),
+    linear-gradient(120deg, #e6cb98, #d2b079);
+  clip-path: polygon(1.4rem 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% 100%, 0 100%, 0 1.4rem);
+}
+
+.lamp-light {
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 214, 138, 0.26),
+    rgba(255, 196, 104, 0.11) 48%,
+    transparent
+  );
+  animation: lamp-light 7s ease-in-out infinite alternate;
+}
+
+/* The lamp hangs on a cord, so its light is never quite still */
+@keyframes lamp-light {
+  from {
+    transform: translate3d(-3rem, -1rem, 0);
+  }
+  to {
+    transform: translate3d(3.5rem, 1.5rem, 0);
   }
 }
 
